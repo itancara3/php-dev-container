@@ -15,6 +15,7 @@ class ProductoSeeder extends Seeder
         $productos = [
             [
                 'nombre' => 'Teclado',
+                'categoria_id' => 1,
                 'descripcion' => 'Tecldo en español',
                 'precio' => 150,
                 'stock' => 10,
@@ -22,9 +23,18 @@ class ProductoSeeder extends Seeder
             ],
             [
                 'nombre' => 'Mouse',
+                'categoria_id' => 1,
                 'descripcion' => 'Mouse inalambrico',
                 'precio' => 85,
                 'stock' => 39,
+                'activo' => true,
+            ],
+            [
+                'nombre' => 'Santa que baila',
+                'categoria_id' => 2,
+                'descripcion' => 'Santa que baila forever',
+                'precio' => 8500,
+                'stock' => 2,
                 'activo' => true,
             ],
         ];
