@@ -15,6 +15,7 @@ class Producto extends Model
 
     protected $fillable = [
         'nombre',
+        'categoria_id',
         'descripcion',
         'precio',
         'stock',
@@ -33,7 +34,7 @@ class Producto extends Model
             'orden_detalles',
             'producto_id',
             'orden_id'
-        )->withPivot([
+        )->wherePivotNull('deleted_at')->withPivot([
             'id',
             'cantidad',
             'precio_unitario',

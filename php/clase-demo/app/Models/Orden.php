@@ -7,7 +7,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Orden extends Model
 {
-    //
+    protected $table = 'ordenes';
+
+    protected $fillable = [
+        'fecha',
+        'estado',
+    ];
 
     public function productos(): BelongsToMany
     {
@@ -16,7 +21,7 @@ class Orden extends Model
             'orden_detalles',
             'orden_id',
             'producto_id',
-        )->withPivot([
+        )->wherePivotNull('deleted_at')->withPivot([
             'id',
             'cantidad',
             'precio_unitario',
