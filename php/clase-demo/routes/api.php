@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Orden;
 use App\Http\Controllers\Producto;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -42,6 +43,10 @@ Route::put('/productos/{id}', [Producto::class, 'actualizar']);
 Route::patch('/productos/{id}', [Producto::class, 'cambiarEstado']);
 
 Route::delete('/productos/{id}', [Producto::class, 'eliminar']);
+
+Route::post('/ordenes', [Orden::class, 'crear']);
+
+Route::post('/ordenes/{idOrden}/adicionar-productos', [Orden::class, 'agregarProductoV2']);
 
 // Route::get('/productos/pedido/{idPedido}/cantidad/{idProducto}', [Producto::class, 'mostrar']);
 

@@ -3,13 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Producto as ProductoModel;
+use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
 
 // use App\Models\Producto as ProductoModel;
 
 class Producto extends Controller
 {
-    //
+    use ApiResponse;
 
     public function listar(Request $req)
     {
@@ -19,7 +20,7 @@ class Producto extends Controller
 
         $listaProducto = ProductoModel::all();
 
-        return response()->json($listaProducto, 200);
+        return $this->successResponse($listaProducto);
     }
 
     public function mostrar(Request $req)
@@ -28,19 +29,16 @@ class Producto extends Controller
 
         $producto = ProductoModel::find($idProducto);
 
-        return response()->json($producto, 200);
+        return $this->successResponse($producto, 'Recuperado correctamente', 200);
     }
 
     public function crear(Request $req)
     {
-        $nombre = $req->json('nombre');
-        $precio = $req->json('precio');
-
         $productoRequest = $req->json()->all();
 
         $producto = ProductoModel::create($productoRequest);
 
-        return response()->json($producto, 201);
+        return $this->successResponse($producto, 'Producto registrado correctament', 201);
     }
 
     public function actualizar(Request $req)
@@ -52,7 +50,7 @@ class Producto extends Controller
         $producto = ProductoModel::where('id', $idProducto)
             ->update($body);
 
-        return response()->json($producto, 200);
+        return $this->successResponse($producto, 'Producto actualizado correctamente', 200);
     }
 
     public function cambiarEstado(Request $req)
@@ -66,7 +64,7 @@ class Producto extends Controller
                 'activo' => $activo,
             ]);
 
-        return response()->json($producto, 200);
+        return $this->successResponse($producto, 'Estado actualizado', 200);
     }
 
     public function eliminar(Request $req)
@@ -76,6 +74,6 @@ class Producto extends Controller
 
         ProductoModel::destroy($idProducto);
 
-        return response()->json([], 200);
+        return $this->successResponse(null, 'Eliminado correctamente', 200);
     }
 }
