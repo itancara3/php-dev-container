@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Orden;
 use App\Http\Controllers\Producto;
+use App\Http\Middleware\VerificarApiKey;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -35,7 +36,8 @@ Route::post('/hola', function (Request $request) {
 // https://api.com?page=1&limit10.  // queries
 // https://api.com/1                // parameters
 Route::get('/productos', [Producto::class, 'listar']);
-Route::get('/productos/{id}', [Producto::class, 'mostrar']);
+Route::get('/productos/{id}', [Producto::class, 'mostrar'])
+    ->middleware(VerificarApiKey::class);
 
 Route::post('/productos', [Producto::class, 'crear']);
 Route::put('/productos/{id}', [Producto::class, 'actualizar']);

@@ -6,6 +6,7 @@ use App\Models\Orden as ModelsOrden;
 use App\Models\OrdenDetalle;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class Orden extends Controller
 {
@@ -29,15 +30,16 @@ class Orden extends Controller
         $ordenDetalle = [];
 
         // DB::transaction(() = {})
-
-        foreach ($dataOrdenDetalle['productos'] as $producto) {
-            $ordenDetalle[] = OrdenDetalle::create([
-                'orden_id' => $idOrden,
-                'producto_id' => $producto['producto_id'],
-                'cantidad' => $producto['cantidad'],
-                'precio_unitario' => $producto['precio_unitario'],
-            ]);
-        }
+        DB::transaction(function () use ($idOrden, $dataOrdenDetalle) {
+            foreach ($dataOrdenDetalle['productos'] as $producto) {
+                $ordenDetalle[] = OrdenDetalle::create([
+                    'orden_id' => $idOrden,
+                    'producto_id' => $producto['producto_id'],
+                    'cantidad' => $producto['cantidad'],
+                    'precio_unitario' => $producto['precio_unitario'],
+                ]);
+            }
+        });
 
         return $this->successResponse($ordenDetalle, 'Relacion creada', 201);
     }

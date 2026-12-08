@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CrearProductoRequest;
 use App\Models\Producto as ProductoModel;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
@@ -32,7 +33,7 @@ class Producto extends Controller
         return $this->successResponse($producto, 'Recuperado correctamente', 200);
     }
 
-    public function crear(Request $req)
+    public function crear(CrearProductoRequest $req)
     {
         $productoRequest = $req->json()->all();
 
